@@ -1,0 +1,13 @@
+release-build/
+dist/
+*.dll
+*.pdb
+*.zip
+bin/
+obj/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
