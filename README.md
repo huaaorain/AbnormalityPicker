@@ -40,6 +40,27 @@ Abnormality Picker 是《脑叶公司》的异想体选择器。测试自己制�
 ## 发布记录
 
 <!-- release-catalog:start -->
+最新: [Abnormality Picker v0.1.0](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0)
+
+| 版本 | 发布日期 | 发布说明 |
+| --- | --- | --- |
+| `v0.1.0` | 2026-12-02 | [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0) |
+
+<details>
+<summary><strong>下载</strong></summary>
+
+### Abnormality Picker v0.1.0
+
+发布说明: [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0)
+
+- [AbnormalityPicker-0.1.0.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/AbnormalityPicker-0.1.0.zip) — 13.5 KB
+- [FILE_MANIFEST.md](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/FILE_MANIFEST.md) — 515 B
+- [release-manifest.json](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/release-manifest.json) — 782 B
+- [SHA256SUMS.txt](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/SHA256SUMS.txt) — 94 B
+- [源码 ZIP](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.0.zip)
+- [源码 TAR.GZ](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.0.tar.gz)
+
+</details>
 <!-- release-catalog:end -->
 
 ## 许可证
