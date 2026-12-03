@@ -1,26 +1,28 @@
 # Abnormality Picker
 
-Abnormality Picker 是《脑叶公司》的异想体选择器。测试自己制作的异想体时，点抽取界面右上角的「异想体库」，打开「Mod 异想体」，按名称或编号搜索，再点卡片提交给游戏。
+在《脑叶公司》的抽取界面直接挑选原生或已导入的 Mod 异想体，测试时可以按编号找到指定目标。
 
-当前版本 **v0.1.0**。适用于 Windows Steam 版《脑叶公司》及 BaseMod 5.0。
+当前版本 **v0.1.1** · Windows Steam 版 · BaseMod 5.0
 
-[下载选择器 ZIP](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/AbnormalityPicker-0.1.0.zip) · [安装](#安装) · [反馈问题](https://github.com/huaaorain/AbnormalityPicker/issues)
+[**下载 Windows 安装包（ZIP）**](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.1/AbnormalityPicker-0.1.1.zip) · [安装方法](#安装) · [历史版本](#发布记录)
 
-## 在图鉴里选择
+![原生异想体图鉴，上方是两个分类按钮和搜索框，下方是可点选的肖像卡片](docs/assets/native.png)
 
-![Mod 页签显示血舞鞋和妖精绅士的肖像卡片](docs/assets/mods.png)
-
-图中安装了「血舞鞋」和「妖精绅士」。选择器只列出已启用 Mod 加入游戏抽取池的异想体。选「血舞鞋」会将本体交给游戏，左右鞋由该 Mod 自行生成。
-
-![原生页签显示原版异想体卡片和翻页按钮](docs/assets/native.png)
-
-打开图鉴时默认显示「原生异想体」。每页最多 18 张卡，可以按名称、编号、风险等级或来源搜索。切换页签会保留搜索词，并回到该分类的第一页。点「关闭」即可返回当轮候选。
+*点顶部按钮切换分类，点肖像卡片提交选择。金色文字与「当前」标记指示正在浏览的分类。*
 
 ## 安装
 
 1. 在已装 BaseMod 5.0 的游戏上使用。退出游戏，下载上方的选择器 ZIP。
 2. 解压，将 `AbnormalityPicker` 文件夹放入游戏目录的 `LobotomyCorp_Data/BaseMods/`。安装后应能找到 `BaseMods/AbnormalityPicker/AbnormalityPicker.dll`。升级旧版时，把文件覆盖到已有的选择器目录，只保留一份加载副本。
 3. 启动游戏，等到抽取动画结束、三个候选可点击时，再打开右上角「异想体库」。第三方异想体需要另行安装和启用。
+
+## 找到自己的 Mod 异想体
+
+点「Mod 异想体」，输入名称或编号，再点结果卡片。以「血舞鞋」为例，搜索 `11240715` 即可选择本体；左右鞋由该 Mod 在游戏中生成。切换分类时会保留搜索词，点「关闭」可返回当轮候选。
+
+![Mod 分类选中时的实机局部，可见加粗的分类标签和两张异想体卡片](docs/assets/mods.png)
+
+*两个分类按钮均使用 26 号粗体。在 1360 × 768 分辨率下，「Mod 异想体 · 当前」可以完整显示在一行。*
 
 ## 兼容性与验证
 
@@ -66,3 +68,13 @@ Abnormality Picker 是《脑叶公司》的异想体选择器。测试自己制�
 ## 许可证
 
 选择器代码采用 PolyForm Noncommercial 1.0.0，允许在许可条款规定的非商业用途下使用和修改。游戏与截图中的第三方 Mod 素材归各自权利人所有。[许可证全文](LICENSE)
+
+## Star 趋势
+
+<a href="https://www.star-history.com/huaaorain/AbnormalityPicker#history">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=huaaorain/AbnormalityPicker&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=huaaorain/AbnormalityPicker&amp;type=Date">
+    <img alt="Abnormality Picker 在 GitHub 上的 Star 趋势" src="https://api.star-history.com/chart?repos=huaaorain/AbnormalityPicker&amp;type=Date">
+  </picture>
+</a>

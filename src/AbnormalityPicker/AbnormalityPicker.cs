@@ -193,16 +193,14 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
             panel.transform,
             "原生异想体",
             delegate { SelectCategory(false); });
-        SetTopRect(nativeTab.GetComponent<RectTransform>(), 340, -26, 162, 46);
+        SetTopRect(nativeTab.GetComponent<RectTransform>(), 340, -26, 256, 46);
 
         modTab = CreateButton(
             "ModTab",
             panel.transform,
             "Mod 异想体",
             delegate { SelectCategory(true); });
-        SetTopRect(modTab.GetComponent<RectTransform>(), 512, -26, 170, 46);
-        nativeTab.transform.Find("Label").GetComponent<Text>().fontSize = 16;
-        modTab.transform.Find("Label").GetComponent<Text>().fontSize = 16;
+        SetTopRect(modTab.GetComponent<RectTransform>(), 606, -26, 256, 46);
 
         Button close = CreateButton("Close", panel.transform, "关闭", TogglePanel);
         RectTransform closeRect = close.GetComponent<RectTransform>();
@@ -288,6 +286,8 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         tab.colors = colors;
 
         Text text = tab.transform.Find("Label").GetComponent<Text>();
+        text.fontSize = 26;
+        text.fontStyle = FontStyle.Bold;
         text.text = selected ? label + " · 当前" : label;
         text.color = selected ? Gold : (Color)new Color32(205, 209, 212, 255);
     }
