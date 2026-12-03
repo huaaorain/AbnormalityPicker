@@ -27,15 +27,20 @@
 
 ## 💡 想测试的异想体没被抽到？
 
-原版每轮随机给出三个候选。刚改好一个异想体 Mod，想马上检查它能否进入部门，不必为了等它出现反复读档。等三个候选可点时，打开右上角的「异想体库」，就能浏览本机当前可抽取的条目。
+原版每轮随机给出三个候选。刚改好的异想体没有出现，怎么确认游戏已经把它加入抽取池？等三个候选可点时，打开右上角的「异想体库」，按名称或编号查找它。
 
 <a id="features"></a>
 
 ## ✨ 图鉴能怎么用
 
-- **按来源找。** 「原生异想体」和「Mod 异想体」各有一页。先切到对应分类，再按肖像和名字认出目标。
+- **按来源找。** 切换「原生异想体」和「Mod 异想体」两个分类，再按肖像和名字认出目标。每个分类都可以翻页。
 - **按编号找。** 搜索框接受名称、编号、风险等级或来源。切换分类会保留搜索词，方便确认条目来自哪一边。
 - **提交或返回。** 点肖像卡片，游戏按原有抽取流程接收选择。只想翻图鉴时，点「关闭」可返回本轮的三个候选。
+- **\* 第三方异想体。** 安装并启用对应 Mod 后，可在「Mod 异想体」分类查找它提供的可抽取条目。
+
+\* 表示可选内容。测试原生异想体只需游戏、BaseMod 和选择器。
+
+✅ 在实机测试中，点选「血舞鞋」本体后，部门生成列表收到了它的编号 `11240715`，只收到一次。
 
 <a id="preview"></a>
 
@@ -57,7 +62,9 @@
 
 ### 1. 下载并安装选择器
 
-先确认 Windows Steam 版游戏已安装 BaseMod 5.0，然后退出游戏。可直接下载 [AbnormalityPicker-0.1.0.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/AbnormalityPicker-0.1.0.zip)（13.5 KiB），后续版本见[公开发布页](https://github.com/huaaorain/AbnormalityPicker/releases/latest)。
+先确认 Windows Steam 版游戏已安装 BaseMod 5.0，然后退出游戏。直接下载 [AbnormalityPicker-0.1.0.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/AbnormalityPicker-0.1.0.zip)（13.5 KiB），或到[公开发布页](https://github.com/huaaorain/AbnormalityPicker/releases/latest)查看后续版本。
+
+公开版和源码版的分类按钮字号不同。需要截图中的加粗样式时，可按下方的[构建步骤](#build)生成 `AbnormalityPicker-0.1.1.zip`。
 
 解压后，将包内的 `AbnormalityPicker` 文件夹放进 `LobotomyCorp_Data/BaseMods/`。检查游戏目录下是否有 `LobotomyCorp_Data/BaseMods/AbnormalityPicker/AbnormalityPicker.dll`。升级时覆盖已有的选择器文件夹。
 
@@ -75,11 +82,12 @@
 <a id="pick"></a>
 <a id="找到自己的-mod-异想体"></a>
 
-### 4. 测试自己的 Mod 异想体
+### 4. \* 测试第三方异想体
 
-下次抽取时，切到「Mod 异想体」，搜索你已安装并启用的异想体。例如，安装「血舞鞋」后，输入 `11240715`，点「血舞鞋」肖像。实测部门生成列表收到一次这个本体编号。左右鞋由「血舞鞋」Mod 在游戏中生成。
+下次抽取时，切到「Mod 异想体」，搜索你已安装并启用的异想体。以「血舞鞋」为例，输入 `11240715`，结果中会出现本体卡片。点它的肖像即可提交，左右鞋由「血舞鞋」Mod 在游戏中生成。
 
 <a id="兼容性与验证"></a>
+<a id="compatibility"></a>
 
 ## 🔎 兼容性与反馈
 
@@ -88,6 +96,7 @@
 **选完又回到了抽取界面？** 其他 Mod 可以改变当天的抽取轮数。如果同一条目反复返回，或选完后在关卡中找不到，请附上游戏天数、条目编号、游戏及 BaseMod 版本，以及当时启用的相关 Mod。[反馈问题](https://github.com/huaaorain/AbnormalityPicker/issues)
 
 <a id="从源码构建"></a>
+<a id="build"></a>
 
 ## 🛠️ 从源码构建
 

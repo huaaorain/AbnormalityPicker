@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "languages": ["zh-CN"],
   "project": {
     "name": "Abnormality Picker",
     "description": "脑叶公司异想体选择器，在抽取界面按原生或 Mod 来源查找并选择异想体。",
@@ -37,6 +38,13 @@
     "path": "README.md",
     "catalog_start": "<!-- release-catalog:start -->",
     "catalog_end": "<!-- release-catalog:end -->",
+    "showcase": {
+      "optional_features": {
+        "zh-CN": ["第三方异想体"]
+      },
+      "setup_pitfalls": true,
+      "extra_sections": ["compatibility", "build"]
+    },
     "locales": [
       {
         "path": "README.md",
@@ -71,7 +79,12 @@
       "role": "安装包",
       "description": "适用于 Windows Steam 版 BaseMod 5.0 的选择器安装包，包含 DLL、简体中文说明及许可证。",
       "required": true,
-      "download_name": "AbnormalityPicker-0.1.1.zip"
+      "download_name": "AbnormalityPicker-0.1.1.zip",
+      "members": {
+        "AbnormalityPicker/AbnormalityPicker.dll": "BaseMod 加载的异想体选择器。",
+        "AbnormalityPicker/Info/cn/Info.xml": "选择器在 Mod 列表中显示的简体中文名称和说明。",
+        "AbnormalityPicker/LICENSE": "选择器的 PolyForm Noncommercial 1.0.0 许可证。"
+      }
     }
   ]
 }
