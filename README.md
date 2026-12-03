@@ -1,61 +1,110 @@
-<h1 align="center">Abnormality Picker</h1>
-
-<p align="center"><strong>《脑叶公司》异想体选择器</strong><br>在抽取阶段从图鉴里点选指定异想体，测试自己的 Mod 时无需等它随机出现。</p>
-
-<p align="center">Windows Steam 版 · BaseMod 5.0 · 源码版本 <strong>v0.1.1</strong></p>
-
 <p align="center">
-  <a href="https://github.com/huaaorain/AbnormalityPicker/releases/latest"><strong>下载公开版</strong></a> ·
-  <a href="#install">安装</a> ·
-  <a href="#pick">选择示例</a> ·
-  <a href="#versions">历史版本</a> ·
-  <a href="https://github.com/huaaorain/AbnormalityPicker/issues">反馈问题</a>
+  <img src="docs/assets/readme-banner.svg" alt="异想体选择器：从档案卡中按编号选出血舞鞋本体" width="100%">
 </p>
 
-![原生异想体图鉴，上方是两个分类按钮和搜索框，下方是可点选的肖像卡片](docs/assets/native.png)
+<h1 align="center">Abnormality Picker</h1>
 
-*源码版本的实机画面。上方可切换「原生异想体」与「Mod 异想体」，金色文字和「当前」标记指示所在分类。点下方任一肖像卡片即可提交当轮选择。*
+<p align="center"><strong>在《脑叶公司》的抽取界面打开图鉴，点选这一天要测试的异想体。</strong></p>
+
+<p align="center">
+  <img src="docs/assets/badge-source.svg" alt="源码版本 v0.1.1">
+  <img src="docs/assets/badge-runtime.svg" alt="Windows Steam 版，BaseMod 5.0">
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/latest">下载公开版</a></strong> ·
+  <a href="#features">功能</a> ·
+  <a href="#preview">实机图鉴</a> ·
+  <a href="#quick-start">安装与使用</a> ·
+  <a href="#all-releases">历史版本</a> ·
+  <a href="https://github.com/huaaorain/AbnormalityPicker/issues">反馈</a>
+</p>
+
+> [!TIP]
+> 调试异想体 Mod 时，可以在下一次抽取时搜索它的编号。看到对应的肖像卡片，就能确认它已进入本机的可抽取列表。
+
+<a id="problems"></a>
+
+## 💡 想测试的异想体没被抽到？
+
+原版每轮随机给出三个候选。刚改好一个异想体 Mod，想马上检查它能否进入部门，不必为了等它出现反复读档。等三个候选可点时，打开右上角的「异想体库」，就能浏览本机当前可抽取的条目。
+
+<a id="features"></a>
+
+## ✨ 图鉴能怎么用
+
+- **按来源找。** 「原生异想体」和「Mod 异想体」各有一页。先切到对应分类，再按肖像和名字认出目标。
+- **按编号找。** 搜索框接受名称、编号、风险等级或来源。切换分类会保留搜索词，方便确认条目来自哪一边。
+- **提交或返回。** 点肖像卡片，游戏按原有抽取流程接收选择。只想翻图鉴时，点「关闭」可返回本轮的三个候选。
+
+<a id="preview"></a>
+
+## 🖼️ 实机图鉴
+
+![全屏原生图鉴，顶部是分类和搜索框，下方是带名字的肖像卡片，底部可翻页](docs/assets/native.png)
+
+*原生页全景。金色的「当前」标出了正在浏览的分类，右上角可以搜索，底部显示匹配数量和页码。*
+
+![Mod 分类的实机局部，当前分类下并列显示血舞鞋和妖精绅士](docs/assets/mods.png)
+
+*切换到 Mod 页后，左边是「血舞鞋」，右边是「妖精绅士」。图中两个分类按钮采用源码版本的加粗样式。*
 
 <a id="install"></a>
+<a id="安装"></a>
+<a id="quick-start"></a>
 
-## 安装
+## 🚀 安装与第一次选取
 
-1. 确认游戏已装 BaseMod 5.0，然后退出游戏。在[公开版下载页](https://github.com/huaaorain/AbnormalityPicker/releases/latest)展开 **Assets**，下载文件名以 `AbnormalityPicker-` 开头的版本 ZIP。
-2. 解压，将包内的 `AbnormalityPicker` 文件夹放进游戏的 `LobotomyCorp_Data/BaseMods/`。升级时覆盖原选择器文件夹。安装正确后能找到 `BaseMods/AbnormalityPicker/AbnormalityPicker.dll`。
-3. 启动游戏，进入异想体抽取阶段。等抽取动画结束、三个候选都可点击时，打开右上角「异想体库」。
+### 1. 下载并安装选择器
+
+先确认 Windows Steam 版游戏已安装 BaseMod 5.0，然后退出游戏。可直接下载 [AbnormalityPicker-0.1.0.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.0/AbnormalityPicker-0.1.0.zip)（13.5 KiB），后续版本见[公开发布页](https://github.com/huaaorain/AbnormalityPicker/releases/latest)。
+
+解压后，将包内的 `AbnormalityPicker` 文件夹放进 `LobotomyCorp_Data/BaseMods/`。检查游戏目录下是否有 `LobotomyCorp_Data/BaseMods/AbnormalityPicker/AbnormalityPicker.dll`。升级时覆盖已有的选择器文件夹。
+
+### 2. 在抽取阶段打开图鉴
+
+启动游戏，进行到异想体抽取阶段。等三个候选出现后，点右上角「异想体库」，应能看到铺满屏幕的肖像卡片。
+
+> [!IMPORTANT]
+> 一天工作刚结束时，按钮还不会出现。要等抽取动画播放完、三个候选都能点击，选择器才会开放。
+
+### 3. 用原生异想体验证安装
+
+切到「原生异想体」，输入图中能看到的名称，例如「一罪与百善」。结果会收窄到匹配的卡片。点它的肖像，游戏接受后图鉴会关闭，本轮选择随即提交。
 
 <a id="pick"></a>
+<a id="找到自己的-mod-异想体"></a>
 
-## 找到自己的 Mod 异想体
+### 4. 测试自己的 Mod 异想体
 
-以「血舞鞋」为例，先在游戏中安装并启用提供它的 Mod。打开图鉴，切到 **Mod 异想体**，输入 `11240715`，再点「血舞鞋」的肖像。这样选择的是本体，左右鞋由该 Mod 在游戏中生成。
+下次抽取时，切到「Mod 异想体」，搜索你已安装并启用的异想体。例如，安装「血舞鞋」后，输入 `11240715`，点「血舞鞋」肖像。实测部门生成列表收到一次这个本体编号。左右鞋由「血舞鞋」Mod 在游戏中生成。
 
-![Mod 分类选中时的实机局部，可见加粗的分类标签和两张异想体卡片](docs/assets/mods.png)
+<a id="兼容性与验证"></a>
 
-*实机局部。右侧分类已选中，下方可见「血舞鞋」和「妖精绅士」。两个分类按钮在 1360 × 768 下均可单行显示。*
+## 🔎 兼容性与反馈
 
-也可以先在 **原生异想体** 页搜索 `100001` 检查安装。搜索接受名称、编号、风险等级或来源，切换分类时会保留搜索词。想回到游戏给出的三个候选，点「关闭」即可。
+已在 Windows Steam 版 `1.0.2.13f1` 和 BaseMod `5.0` 的独立游戏副本验证分类、搜索、翻页和选取。选择器读取本机的有效抽取池，第三方异想体需要另行安装并启用。
 
-## 兼容性与验证
+**选完又回到了抽取界面？** 其他 Mod 可以改变当天的抽取轮数。如果同一条目反复返回，或选完后在关卡中找不到，请附上游戏天数、条目编号、游戏及 BaseMod 版本，以及当时启用的相关 Mod。[反馈问题](https://github.com/huaaorain/AbnormalityPicker/issues)
 
-选择器读取本地游戏的有效抽取池，并让所选异想体通过游戏原有流程入队。在 Windows Steam 版 `1.0.2.13f1`、BaseMod `5.0` 的独立游戏副本中，已验证分类、搜索、翻页和选择，部门生成列表收到一次「血舞鞋」本体编号 `11240715`。
+<a id="从源码构建"></a>
 
-**为什么选完又回到抽取界面？** 其他 Mod 可以改变当天的抽取轮数。若同一条目反复返回，或进关后没有出现，请在 [Issues](https://github.com/huaaorain/AbnormalityPicker/issues) 附上游戏天数、条目编号、游戏和 BaseMod 版本，以及当时启用的相关 Mod。
+## 🛠️ 从源码构建
 
-## 从源码构建
-
-在 Windows 安装 .NET SDK，以本机已装 BaseMod 的游戏提供程序集。打开 PowerShell，在仓库根目录运行以下命令，并将路径换成游戏的实际 Managed 目录。
+Windows 上需要 .NET SDK 和已安装 BaseMod 的游戏程序集。在仓库根目录打开 PowerShell，把示例路径换成本机游戏的 `Managed` 目录。
 
 ```powershell
 .\tools\build_picker.ps1 -GameManaged 'D:\SteamLibrary\steamapps\common\LobotomyCorp\LobotomyCorp_Data\Managed'
 .\tools\package_picker.ps1
 ```
 
-安装包输出到 `dist/`。可用上方的原生编号和已安装的 Mod 异想体各做一次选取，验证构建结果。
+安装包输出到 `dist/`。验证时可先在原生页搜索 `100001`，再用已安装的 Mod 异想体做一次选取。
 
 <a id="versions"></a>
+<a id="发布记录"></a>
+<a id="all-releases"></a>
 
-## 发布记录
+## 📦 历史版本
 
 <!-- release-catalog:start -->
 最新: [Abnormality Picker v0.1.0](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0)
@@ -81,7 +130,9 @@
 </details>
 <!-- release-catalog:end -->
 
-## 许可证
+<a id="许可证"></a>
+
+## 📄 许可证
 
 选择器代码采用 PolyForm Noncommercial 1.0.0，允许在许可条款规定的非商业用途下使用和修改。游戏与截图中的第三方 Mod 素材归各自权利人所有。[许可证全文](LICENSE)
 

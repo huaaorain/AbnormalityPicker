@@ -22,7 +22,11 @@
   "version_surfaces": [
     {
       "path": "README.md",
-      "pattern": "源码版本 <strong>v(?P<version>\\d+\\.\\d+\\.\\d+)</strong>"
+      "pattern": "alt=\"源码版本 v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+    },
+    {
+      "path": "docs/assets/badge-source.svg",
+      "pattern": ">v(?P<version>\\d+\\.\\d+\\.\\d+)</text>"
     },
     {
       "path": "tools/package_picker.ps1",

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="24" viewBox="0 0 183 24" role="img" aria-label="Windows Steam 版，BaseMod 5.0">
+  <rect width="183" height="24" rx="3" fill="#303737"/>
+  <path d="M98 0h82q3 0 3 3v18q0 3-3 3H98z" fill="#35605c"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="12" text-anchor="middle">
+    <text x="49" y="16.5" fill="#fff">Windows Steam</text>
+    <text x="140.5" y="16.5" fill="#fff" font-weight="600">BaseMod 5.0</text>
+  </g>
+</svg>
