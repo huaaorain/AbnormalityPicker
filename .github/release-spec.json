@@ -24,6 +24,10 @@
     "prerelease": false
   },
   "artifact_policy": "release-only",
+  "license": {
+    "spdx_id": "PolyForm-Noncommercial-1.0.0",
+    "path": "LICENSE"
+  },
   "version_surfaces": [
     {
       "path": "README.md",
