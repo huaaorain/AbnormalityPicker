@@ -7,7 +7,7 @@
 <p align="center"><strong>Choose an Abnormality to test from the extraction screen in Lobotomy Corporation.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/badge-source.svg" alt="Abnormality Picker v0.1.3">
+  <img src="docs/assets/badge-source.svg" alt="Current version v0.1.3">
   <img src="docs/assets/badge-runtime.svg" alt="Windows Steam · BaseMod 5.0">
 </p>
 
@@ -120,14 +120,26 @@ The installable ZIP is written to `dist/`.
 ## 📦 All releases
 
 <!-- release-catalog:start -->
-Latest: [Abnormality Picker v0.1.0](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0)
+Latest: [Abnormality Picker v0.1.3](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3)
 
 | Version | Published | Release notes |
 | --- | --- | --- |
+| `v0.1.3` | 2026-12-05 | [Open](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3) |
 | `v0.1.0` | 2026-12-02 | [Open](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0) |
 
 <details>
 <summary><strong>All version downloads</strong></summary>
+
+### Abnormality Picker v0.1.3
+
+Release notes: [Open](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3)
+
+- [AbnormalityPicker-0.1.3.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/AbnormalityPicker-0.1.3.zip) — 16.3 KB
+- [FILE_MANIFEST.md](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/FILE_MANIFEST.md) — 864 B
+- [release-manifest.json](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/release-manifest.json) — 2.4 KB
+- [SHA256SUMS.txt](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/SHA256SUMS.txt) — 94 B
+- [Source code (zip)](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.3.zip)
+- [Source code (tar.gz)](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.3.tar.gz)
 
 ### Abnormality Picker v0.1.0
 

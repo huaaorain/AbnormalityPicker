@@ -7,7 +7,7 @@
 <p align="center"><strong>在《腦葉公司》的抽取畫面開啟圖鑑，挑選今天要測試的異想體。</strong></p>
 
 <p align="center">
-  <img src="docs/assets/badge-source.svg" alt="Abnormality Picker v0.1.3">
+  <img src="docs/assets/badge-source.svg" alt="目前版本 v0.1.3">
   <img src="docs/assets/badge-runtime.svg" alt="Windows Steam · BaseMod 5.0">
 </p>
 
@@ -120,14 +120,26 @@ Windows 需要 .NET SDK 和已安裝 BaseMod 的遊戲組件。在專案根目�
 ## 📦 歷史版本
 
 <!-- release-catalog:start -->
-最新版本: [Abnormality Picker v0.1.0](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0)
+最新版本: [Abnormality Picker v0.1.3](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3)
 
 | 版本 | 發佈時間 | 發佈說明 |
 | --- | --- | --- |
+| `v0.1.3` | 2026-12-05 | [開啟](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3) |
 | `v0.1.0` | 2026-12-02 | [開啟](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0) |
 
 <details>
 <summary><strong>全部版本下載</strong></summary>
+
+### Abnormality Picker v0.1.3
+
+發佈說明: [開啟](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3)
+
+- [AbnormalityPicker-0.1.3.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/AbnormalityPicker-0.1.3.zip) — 16.3 KB
+- [FILE_MANIFEST.md](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/FILE_MANIFEST.md) — 864 B
+- [release-manifest.json](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/release-manifest.json) — 2.4 KB
+- [SHA256SUMS.txt](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/SHA256SUMS.txt) — 94 B
+- [原始碼（zip）](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.3.zip)
+- [原始碼（tar.gz）](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.3.tar.gz)
 
 ### Abnormality Picker v0.1.0
 

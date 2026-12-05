@@ -31,15 +31,15 @@
   "version_surfaces": [
     {
       "path": "README.md",
-      "pattern": "alt=\"Abnormality Picker v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+      "pattern": "alt=\"当前版本 v(?P<version>\\d+\\.\\d+\\.\\d+)\""
     },
     {
       "path": "README.zh-TW.md",
-      "pattern": "alt=\"Abnormality Picker v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+      "pattern": "alt=\"目前版本 v(?P<version>\\d+\\.\\d+\\.\\d+)\""
     },
     {
       "path": "README.en.md",
-      "pattern": "alt=\"Abnormality Picker v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+      "pattern": "alt=\"Current version v(?P<version>\\d+\\.\\d+\\.\\d+)\""
     },
     {
       "path": "docs/assets/badge-source.svg",
