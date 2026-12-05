@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Xml;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class Harmony_Patch
@@ -90,7 +91,7 @@ public sealed class AbnormalityPickerWatcher : MonoBehaviour
 
 public sealed class AbnormalityPickerOverlay : MonoBehaviour
 {
-    private const int Columns = 6;
+    private const int Columns = 4;
     private const int RowsPerPage = 3;
     private const int PageSize = Columns * RowsPerPage;
     private static readonly Color Gold = new Color32(242, 200, 100, 255);
@@ -103,6 +104,15 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
     private Font font;
     private GameObject panel;
     private RectTransform listRoot;
+    private Image detailPortrait;
+    private Text detailCode;
+    private Text detailName;
+    private Text detailIntro;
+    private ScrollRect detailScroll;
+    private Text stockCaption;
+    private RectTransform[] stockDoors;
+    private CreatureSelect.CreatureSelectUnit hoveredSlot;
+    private float hoverStart;
     private InputField searchField;
     private Text statusText;
     private Button previousButton;
@@ -165,6 +175,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
     private void Build()
     {
         font = CreateFont();
+        BuildStockCaption();
 
         Button toggle = CreateButton(
             "AbnormalityPickerToggle",
@@ -225,28 +236,190 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         rule.rectTransform.offsetMin = new Vector2(46, -94);
         rule.rectTransform.offsetMax = new Vector2(-46, -92);
 
-        listRoot = CreateRect("List", panel.transform);
-        Stretch(listRoot, 38, 38, 108, 82);
+        RectTransform body = CreateRect("Body", panel.transform);
+        Stretch(body, 38, 38, 108, 18);
+        RectTransform detail = CreatePanel("Detail", body).GetComponent<RectTransform>();
+        Stretch(detail, 0, 6, 0, 0);
+        detail.anchorMax = new Vector2(0.3f, 1);
+        detail.GetComponent<Image>().color = new Color32(30, 33, 35, 255);
+        BuildDetail(detail);
+        RectTransform directory = CreateRect("Directory", body);
+        Stretch(directory, 6, 0, 0, 0);
+        directory.anchorMin = new Vector2(0.3f, 0);
+        listRoot = CreateRect("List", directory);
+        Stretch(listRoot, 0, 0, 0, 64);
 
-        previousButton = CreateButton("Previous", panel.transform, "上一页", PreviousPage);
+        previousButton = CreateButton("Previous", directory, "上一页", PreviousPage);
         RectTransform previousRect = previousButton.GetComponent<RectTransform>();
-        SetBottomRect(previousRect, 46, 18, 120, 44, false);
+        SetBottomRect(previousRect, 8, 0, 120, 44, false);
 
-        nextButton = CreateButton("Next", panel.transform, "下一页", NextPage);
+        nextButton = CreateButton("Next", directory, "下一页", NextPage);
         RectTransform nextRect = nextButton.GetComponent<RectTransform>();
-        SetBottomRect(nextRect, 46, 18, 120, 44, true);
+        SetBottomRect(nextRect, 8, 0, 120, 44, true);
 
-        statusText = CreateText("Status", panel.transform, string.Empty, 18, FontStyle.Normal);
+        statusText = CreateText("Status", directory, string.Empty, 18, FontStyle.Normal);
         statusText.alignment = TextAnchor.MiddleCenter;
         statusText.color = new Color(0.78f, 0.82f, 0.86f, 1.0f);
         RectTransform statusRect = statusText.rectTransform;
         statusRect.anchorMin = new Vector2(0.0f, 0.0f);
         statusRect.anchorMax = new Vector2(1.0f, 0.0f);
         statusRect.pivot = new Vector2(0.5f, 0.0f);
-        statusRect.offsetMin = new Vector2(178, 18);
-        statusRect.offsetMax = new Vector2(-178, 62);
+        statusRect.offsetMin = new Vector2(136, 0);
+        statusRect.offsetMax = new Vector2(-136, 44);
 
         panel.SetActive(false);
+    }
+
+    private void BuildDetail(RectTransform detail)
+    {
+        detailPortrait = CreatePanel("DetailPortrait", detail).GetComponent<Image>();
+        detailPortrait.raycastTarget = false;
+        detailPortrait.preserveAspect = true;
+        Stretch(detailPortrait.rectTransform, 24, 24, 24, 12);
+        detailPortrait.rectTransform.anchorMin = new Vector2(0, 0.54f);
+
+        RectTransform textArea = CreateRect("DetailsText", detail);
+        Stretch(textArea, 26, 26, 0, 20);
+        textArea.anchorMax = new Vector2(1, 0.54f);
+        detailCode = CreateText("DetailCode", textArea, "", 21, FontStyle.Normal);
+        detailCode.color = Gold;
+        detailName = CreateText("DetailName", textArea, "", 34, FontStyle.Bold);
+        detailName.supportRichText = false;
+        detailName.resizeTextForBestFit = true;
+        detailName.resizeTextMinSize = 18;
+        detailName.resizeTextMaxSize = 34;
+        foreach (Text line in new[] { detailCode, detailName })
+        {
+            line.rectTransform.anchorMin = Vector2.up;
+            line.rectTransform.anchorMax = Vector2.one;
+            line.alignment = TextAnchor.MiddleLeft;
+        }
+        detailCode.rectTransform.offsetMin = new Vector2(0, -36);
+        detailCode.rectTransform.offsetMax = Vector2.zero;
+        detailName.rectTransform.offsetMin = new Vector2(0, -100);
+        detailName.rectTransform.offsetMax = new Vector2(0, -36);
+
+        Image viewport = CreatePanel("IntroViewport", textArea).GetComponent<Image>();
+        Stretch(viewport.rectTransform, 0, 0, 112, 0);
+        viewport.color = Color.clear;
+        viewport.gameObject.AddComponent<RectMask2D>();
+        detailScroll = viewport.gameObject.AddComponent<ScrollRect>();
+        detailScroll.viewport = viewport.rectTransform;
+        detailScroll.horizontal = false;
+        detailScroll.movementType = ScrollRect.MovementType.Clamped;
+        detailScroll.scrollSensitivity = 34;
+        detailIntro = CreateText("DetailIntro", viewport.transform, "", 25, FontStyle.Normal);
+        detailIntro.alignment = TextAnchor.UpperLeft;
+        detailIntro.horizontalOverflow = HorizontalWrapMode.Wrap;
+        detailIntro.verticalOverflow = VerticalWrapMode.Overflow;
+        RectTransform content = detailIntro.rectTransform;
+        content.anchorMin = Vector2.up;
+        content.anchorMax = Vector2.one;
+        content.pivot = Vector2.up;
+        content.offsetMin = content.offsetMax = Vector2.zero;
+        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        detailScroll.content = content;
+    }
+
+    private void BuildStockCaption()
+    {
+        Image background = CreatePanel("StockIntroFallback", transform).GetComponent<Image>();
+        background.raycastTarget = false;
+        background.color = new Color32(18, 10, 10, 246);
+        RectTransform rect = background.rectTransform;
+        rect.anchorMin = new Vector2(0.24f, 0.025f);
+        rect.anchorMax = new Vector2(0.76f, 0.15f);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        stockCaption = CreateText("Caption", rect, "", 29, FontStyle.Normal);
+        stockCaption.color = new Color32(248, 106, 93, 255);
+        stockCaption.alignment = TextAnchor.MiddleCenter;
+        stockCaption.resizeTextForBestFit = true;
+        stockCaption.resizeTextMinSize = 16;
+        stockCaption.resizeTextMaxSize = 29;
+        Stretch(stockCaption.rectTransform, 14, 14, 5, 5);
+        background.gameObject.SetActive(false);
+        var slots = CreatureSelectUI.instance.Units;
+        stockDoors = new RectTransform[slots.Length];
+        for (int i = 0; i < slots.Length; i++)
+        {
+            var slot = slots[i];
+            if (slot == null) continue;
+            // Use the game's clickable door, including when another graphic intercepts pointer enter.
+            var trigger = slot.GetComponentInChildren<EventTrigger>(true);
+            stockDoors[i] = trigger != null ? trigger.transform as RectTransform : slot.transform as RectTransform;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        UpdateStockHover(Input.mousePosition);
+    }
+
+    private void ClearStockHover()
+    {
+        hoveredSlot = null;
+        stockCaption.transform.parent.gameObject.SetActive(false);
+    }
+
+    private void UpdateStockHover(Vector2 pointer)
+    {
+        CreatureSelectUI ui = CreatureSelectUI.instance;
+        if (panel.activeSelf || ui == null || !ui.IsInteractable()) return;
+        CreatureSelect.CreatureSelectUnit slot = null;
+        for (int i = 0; i < stockDoors.Length && i < ui.Units.Length; i++)
+        {
+            var door = stockDoors[i];
+            var candidate = ui.Units[i];
+            if (door == null || !door.gameObject.activeInHierarchy || candidate == null ||
+                !candidate.isActiveAndEnabled || candidate.CreatureID == CreatureSelect.CreatureSelectUnit.EmptyId) continue;
+            var canvas = door.GetComponentInParent<Canvas>();
+            if (canvas != null && RectTransformUtility.RectangleContainsScreenPoint(door, pointer,
+                canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera))
+            {
+                slot = candidate;
+                break;
+            }
+        }
+        if (slot != hoveredSlot)
+        {
+            ClearStockHover();
+            hoveredSlot = slot;
+            hoverStart = Time.unscaledTime;
+        }
+        // Let the game's own caption finish fading in.
+        if (slot == null || Time.unscaledTime - hoverStart < 0.35f) return;
+        string intro = hoveredSlot.GetText();
+        if (string.IsNullOrEmpty(intro) || intro.Trim().Length == 0) intro = "暂无简介";
+        Text stock = ui.TextBoxText;
+        bool visible = stock != null && stock.isActiveAndEnabled && stock.text == intro &&
+            stock.font != null && stock.cachedTextGenerator.vertexCount > 4 && stock.color.a > 0.01f &&
+            stock.canvas != null && stock.canvas.isActiveAndEnabled &&
+            !stock.canvasRenderer.cull && stock.canvasRenderer.GetAlpha() > 0.01f;
+        if (visible)
+        {
+            for (Transform node = stock.transform; node != null; node = node.parent)
+            {
+                CanvasGroup group = node.GetComponent<CanvasGroup>();
+                if (group == null) continue;
+                if (group.alpha < 0.02f) visible = false;
+                if (!visible || group.ignoreParentGroups) break;
+            }
+        }
+        GameObject fallback = stockCaption.transform.parent.gameObject;
+        if (!visible && stockCaption.text != intro) stockCaption.text = intro;
+        if (fallback.activeSelf == visible) fallback.SetActive(!visible);
+    }
+
+    private void Preview(AbnormalityEntry entry, Sprite portrait)
+    {
+        detailPortrait.sprite = portrait;
+        detailPortrait.enabled = portrait != null;
+        detailCode.text = entry == null ? "" : (string.IsNullOrEmpty(entry.Code) ? "#" + entry.NumericId : entry.Code);
+        detailName.text = entry == null ? "" : entry.DisplayName;
+        string intro = entry == null ? null : entry.TypeInfo.openText;
+        detailIntro.text = entry == null ? "" : (string.IsNullOrEmpty(intro) || intro.Trim().Length == 0 ? "暂无简介" : intro.Trim());
+        detailScroll.StopMovement();
+        detailScroll.content.anchoredPosition = Vector2.zero;
     }
 
     private void SelectCategory(bool mods)
@@ -300,6 +473,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         }
 
         bool open = !panel.activeSelf;
+        ClearStockHover();
         panel.SetActive(open);
         if (open)
         {
@@ -497,6 +671,9 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         portrait.preserveAspect = true;
         portrait.sprite = AbnormalityPortraits.Get(entry);
         portrait.enabled = portrait.sprite != null;
+        Sprite previewSprite = portrait.sprite;
+        card.gameObject.AddComponent<AbnormalityCardPreview>().Show = delegate { Preview(entry, previewSprite); };
+        if (slot == 0) Preview(entry, previewSprite);
         Stretch(portrait.rectTransform, 9, 9, 9, 70);
         if (!portrait.enabled)
         {
@@ -510,6 +687,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
 
     private void ClearRows()
     {
+        Preview(null, null);
         for (int index = rows.Count - 1; index >= 0; index--)
         {
             if (rows[index] != null)
@@ -760,6 +938,13 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
     }
 }
 
+public sealed class AbnormalityCardPreview : MonoBehaviour, IPointerEnterHandler, ISelectHandler
+{
+    internal Action Show;
+    public void OnPointerEnter(PointerEventData eventData) { Show(); }
+    public void OnSelect(BaseEventData eventData) { Show(); }
+}
+
 internal sealed class AbnormalityEntry
 {
     public CreatureTypeInfo TypeInfo;
@@ -833,17 +1018,14 @@ internal static class AbnormalityCatalog
         }
 
         List<AbnormalityEntry> result = new List<AbnormalityEntry>();
-        HashSet<CreatureTypeInfo> seen = new HashSet<CreatureTypeInfo>();
-        Dictionary<long, string> sources = InitWithPackageId == null ? ReadModSources() : null;
+        Dictionary<CreatureTypeInfo, AbnormalityEntry> seen = new Dictionary<CreatureTypeInfo, AbnormalityEntry>();
+        Dictionary<long, string> sources = ReadModSources(Application.dataPath,
+            Add_On.instance == null ? null : Add_On.instance.DirList);
         // The loader applies the base pool and active mods' additions/removals here.
         // Passing false includes tool abnormalities and bypasses the daily three-card roll.
         foreach (long id in CreatureGenerateInfo.GetAll(false))
         {
-            string source = null;
-            bool isMod = sources != null && sources.TryGetValue(id, out source);
-            AddEntry(result, seen, typeList.GetData(id), null,
-                isMod ? source : "本体",
-                isMod);
+            AddEntry(result, seen, sources, typeList.GetData(id), null, null);
         }
 
         if (InitWithPackageId == null)
@@ -861,8 +1043,7 @@ internal static class AbnormalityCatalog
             {
                 string source = (string)PackageName.GetValue(id);
                 CreatureTypeInfo info = (CreatureTypeInfo)ResolvePackageId.Invoke(typeList, new object[] { id });
-                bool isMod = !string.IsNullOrEmpty(source);
-                AddEntry(result, seen, info, id, isMod ? source : "本体", isMod);
+                AddEntry(result, seen, sources, info, id, source);
             }
         }
 
@@ -871,18 +1052,33 @@ internal static class AbnormalityCatalog
 
     private static void AddEntry(
         List<AbnormalityEntry> result,
-        HashSet<CreatureTypeInfo> seen,
+        Dictionary<CreatureTypeInfo, AbnormalityEntry> seen,
+        Dictionary<long, string> sources,
         CreatureTypeInfo info,
         object packageId,
-        string source,
-        bool isMod)
+        string packageName)
     {
-        if (!HasSelectionData(info) || !seen.Add(info))
+        if (!HasSelectionData(info))
         {
             return;
         }
 
-        AbnormalityEntry entry = new AbnormalityEntry();
+        bool qualified = !string.IsNullOrEmpty(packageName);
+        AbnormalityEntry entry;
+        if (seen.TryGetValue(info, out entry))
+        {
+            // Both pools can return this object. Select it with its loader-assigned package ID.
+            if (qualified)
+            {
+                entry.PackageId = packageId;
+                entry.Source = packageName;
+                entry.IsMod = true;
+            }
+            return;
+        }
+
+        entry = new AbnormalityEntry();
+        seen.Add(info, entry);
         entry.TypeInfo = info;
         entry.PackageId = packageId;
         entry.NumericId = info.id;
@@ -893,57 +1089,100 @@ internal static class AbnormalityCatalog
         {
             entry.DisplayName = info.script;
         }
-        entry.Source = source;
-        entry.IsMod = isMod;
+        string source = packageName;
+        entry.IsMod = qualified || sources.TryGetValue(info.id, out source);
+        entry.Source = entry.IsMod ? source : "本体";
         result.Add(entry);
     }
 
-    private static Dictionary<long, string> ReadModSources()
+    private static Dictionary<long, string> ReadModSources(string dataPath, IEnumerable<DirectoryInfo> loadedMods)
     {
         Dictionary<long, string> sources = new Dictionary<long, string>();
-        foreach (DirectoryInfo mod in Add_On.instance.DirList)
+        HashSet<string> visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (loadedMods != null)
         {
-            DirectoryInfo list = new DirectoryInfo(Path.Combine(mod.FullName, @"Creature\CreatureList"));
-            if (!list.Exists)
+            foreach (DirectoryInfo mod in loadedMods)
             {
-                continue;
+                ReadModDirectory(mod, visited, sources);
             }
+        }
 
-            foreach (FileInfo file in list.GetFiles())
+        // Unity resolves the data directory for the running copy, including custom Steam libraries.
+        DirectoryInfo installed = new DirectoryInfo(Path.Combine(dataPath, "BaseMods"));
+        try
+        {
+            if (installed.Exists)
             {
-                if (!string.Equals(file.Extension, ".txt", StringComparison.OrdinalIgnoreCase) &&
-                    !string.Equals(file.Extension, ".xml", StringComparison.OrdinalIgnoreCase))
+                foreach (DirectoryInfo mod in installed.GetDirectories())
                 {
-                    continue;
-                }
-
-                try
-                {
-                    XmlDocument document = new XmlDocument();
-                    document.XmlResolver = null;
-                    using (XmlReader reader = XmlReader.Create(file.FullName))
-                    {
-                        document.Load(reader);
-                    }
-                    foreach (XmlElement creature in document.SelectNodes("/creature_list/creature"))
-                    {
-                        long id;
-                        if (long.TryParse(creature.GetAttribute("id"), out id) && !sources.ContainsKey(id))
-                        {
-                            sources.Add(id, mod.Name);
-                        }
-                    }
-                }
-                catch (XmlException error)
-                {
-                    Debug.LogWarning("[AbnormalityPicker] " + file.Name + ": " + error.Message);
-                }
-                catch (IOException error)
-                {
-                    Debug.LogWarning("[AbnormalityPicker] " + file.Name + ": " + error.Message);
+                    ReadModDirectory(mod, visited, sources);
                 }
             }
         }
+        catch (IOException error) { WarnSource(installed.FullName, error); }
+        catch (UnauthorizedAccessException error) { WarnSource(installed.FullName, error); }
+
+        string baseList = Path.Combine(Path.Combine(Path.Combine(dataPath, "Managed"), "BaseMod"), "BaseList.txt");
+        if (File.Exists(baseList))
+        {
+            // A packaged mod can reuse a native number. File-based matches only identify legacy IDs.
+            ReadCreatureIds(baseList, delegate(long id) { sources.Remove(id); });
+        }
         return sources;
+    }
+
+    private static void ReadModDirectory(DirectoryInfo mod, HashSet<string> visited, Dictionary<long, string> sources)
+    {
+        if (mod == null || !visited.Add(mod.FullName))
+        {
+            return;
+        }
+        DirectoryInfo list = new DirectoryInfo(Path.Combine(Path.Combine(mod.FullName, "Creature"), "CreatureList"));
+        try
+        {
+            if (!list.Exists)
+            {
+                return;
+            }
+            foreach (FileInfo file in list.GetFiles())
+            {
+                if (string.Equals(file.Extension, ".txt", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(file.Extension, ".xml", StringComparison.OrdinalIgnoreCase))
+                {
+                    ReadCreatureIds(file.FullName, delegate(long id)
+                    {
+                        if (!sources.ContainsKey(id)) sources.Add(id, mod.Name);
+                    });
+                }
+            }
+        }
+        catch (IOException error) { WarnSource(list.FullName, error); }
+        catch (UnauthorizedAccessException error) { WarnSource(list.FullName, error); }
+    }
+
+    private static void ReadCreatureIds(string path, Action<long> accept)
+    {
+        try
+        {
+            XmlDocument document = new XmlDocument();
+            document.XmlResolver = null;
+            using (XmlReader reader = XmlReader.Create(path))
+            {
+                document.Load(reader);
+            }
+            foreach (XmlElement creature in document.SelectNodes("/creature_list/creature"))
+            {
+                long id;
+                if (long.TryParse(creature.GetAttribute("id"), out id)) accept(id);
+            }
+        }
+        catch (XmlException error) { WarnSource(path, error); }
+        catch (IOException error) { WarnSource(path, error); }
+        catch (UnauthorizedAccessException error) { WarnSource(path, error); }
+    }
+
+    private static void WarnSource(string path, Exception error)
+    {
+        Debug.LogWarning("[AbnormalityPicker] " + path + ": " + error.Message);
     }
 }
