@@ -682,6 +682,17 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
             placeholder.color = Muted;
             Stretch(placeholder.rectTransform, 0, 0, 0, 0);
         }
+        if (entry.InFacility)
+        {
+            Image badge = CreatePanel("InFacilityBadge", rect).GetComponent<Image>();
+            badge.color = new Color32(26, 62, 53, 255);
+            badge.raycastTarget = false;
+            SetTopRect(badge.rectTransform, 8, -8, 130, 34);
+            Text caption = CreateText("InFacilityText", badge.transform, "场上已存在", 21, FontStyle.Bold);
+            caption.alignment = TextAnchor.MiddleCenter;
+            caption.color = new Color32(215, 251, 228, 255);
+            Stretch(caption.rectTransform, 4, 4, 0, 0);
+        }
         return card.gameObject;
     }
 
@@ -955,6 +966,7 @@ internal sealed class AbnormalityEntry
     public string Code;
     public string Source;
     public bool IsMod;
+    public bool InFacility;
 
     public bool Matches(string query)
     {
@@ -1028,25 +1040,34 @@ internal static class AbnormalityCatalog
             AddEntry(result, seen, sources, typeList.GetData(id), null, null);
         }
 
-        if (InitWithPackageId == null)
+        if (InitWithPackageId != null)
         {
-            return result;
-        }
-
-        if (ReadPackagePool == null || ResolvePackageId == null || PackageName == null)
-        {
-            throw new InvalidOperationException("无法读取此版本的 Mod 抽取池");
-        }
-        foreach (object id in GetPackagePool())
-        {
-            if (id != null)
+            if (ReadPackagePool == null || ResolvePackageId == null || PackageName == null)
             {
+                throw new InvalidOperationException("无法读取此版本的 Mod 抽取池");
+            }
+            foreach (object id in GetPackagePool())
+            {
+                if (id == null) continue;
                 string source = (string)PackageName.GetValue(id);
                 CreatureTypeInfo info = (CreatureTypeInfo)ResolvePackageId.Invoke(typeList, new object[] { id });
                 AddEntry(result, seen, sources, info, id, source);
             }
         }
 
+        // The roster and extraction pool share the loaded type definitions, including package-specific ones.
+        CreatureManager facility = CreatureManager.instance;
+        if (facility != null)
+        {
+            foreach (CreatureModel model in facility.GetCreatureList())
+            {
+                AbnormalityEntry entry;
+                if (model != null && model.metaInfo != null && seen.TryGetValue(model.metaInfo, out entry))
+                {
+                    entry.InFacility = true;
+                }
+            }
+        }
         return result;
     }
 

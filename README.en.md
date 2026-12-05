@@ -7,14 +7,14 @@
 <p align="center"><strong>Choose an Abnormality to test from the extraction screen in Lobotomy Corporation.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/badge-source.svg" alt="Current version v0.1.3">
+  <img src="docs/assets/badge-source.svg" alt="Current version v0.1.4">
   <img src="docs/assets/badge-runtime.svg" alt="Windows Steam · BaseMod 5.0">
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/AbnormalityPicker-0.1.3.zip">Download the mod</a></strong> ·
+  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip">Download the mod</a></strong> ·
   <a href="#features">Features</a> ·
   <a href="#preview">Screenshots</a> ·
   <a href="#quick-start">Installation</a> ·
@@ -47,6 +47,7 @@ How can you test an entry when none of the three doors offers it? The game norma
 | Source tabs | Browse base-game and mod entries separately. The picker reads the running game's mod directory across different Steam library paths. |
 | Search and paging | Filter by name, ID, risk level or source. Switching tabs keeps the search text. |
 | Hover preview | Move over a card on the right to see its portrait, code, name and extraction text on the left. Scroll longer descriptions. |
+| Facility badge | A green badge marks Abnormalities already in the facility. Marked cards remain selectable. Pending entries gain the badge when they enter the facility. |
 | Selection | Click a card to submit it for the current extraction. Close the gallery to return to the original three candidates. |
 | \* Third-party Abnormalities | Install and enable the corresponding mod to browse entries it adds to the extraction pool. |
 
@@ -60,9 +61,9 @@ How can you test an entry when none of the three doors offers it? The game norma
 
 *Base-game tab. The left panel previews 1.76 MHz. The grid shows up to twelve cards per page and previews the first entry when you change pages.*
 
-![Mod tab with Blood Shoes and Fairy Gentleman](docs/assets/mods.png)
+![Blood Shoes has a green facility badge on its card. Fairy Gentleman in the next slot has no badge.](docs/assets/mods.png)
 
-*Mod tab with Blood Shoes and Fairy Gentleman. Hovering over Blood Shoes displays its code and the introduction loaded from the mod.*
+*Blood Shoes is already in this facility. Hover to preview it on the left or click to select it again.*
 
 <a id="install"></a>
 <a id="安装"></a>
@@ -72,7 +73,7 @@ How can you test an entry when none of the three doors offers it? The game norma
 
 ### 1. Download and install the picker
 
-Install BaseMod 5.0 for the Windows Steam edition, exit the game and download [AbnormalityPicker-0.1.3.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/AbnormalityPicker-0.1.3.zip). Extract the `AbnormalityPicker` folder into `LobotomyCorp_Data/BaseMods/`. To upgrade, overwrite the existing picker folder. Check that it contains `AbnormalityPicker.dll`.
+Install BaseMod 5.0 for the Windows Steam edition, exit the game and download [AbnormalityPicker-0.1.4.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip). Extract the `AbnormalityPicker` folder into `LobotomyCorp_Data/BaseMods/`. To upgrade, overwrite the existing picker folder. Check that it contains `AbnormalityPicker.dll`.
 
 ### 2. Open the gallery during extraction
 

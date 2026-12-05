@@ -7,14 +7,14 @@
 <p align="center"><strong>在《脑叶公司》的抽取界面打开图鉴，点选这一天要测试的异想体。</strong></p>
 
 <p align="center">
-  <img src="docs/assets/badge-source.svg" alt="当前版本 v0.1.3">
+  <img src="docs/assets/badge-source.svg" alt="当前版本 v0.1.4">
   <img src="docs/assets/badge-runtime.svg" alt="Windows Steam · BaseMod 5.0">
 </p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/AbnormalityPicker-0.1.3.zip">下载安装包</a></strong> ·
+  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip">下载安装包</a></strong> ·
   <a href="#features">功能</a> ·
   <a href="#preview">实机图鉴</a> ·
   <a href="#quick-start">安装与使用</a> ·
@@ -47,6 +47,7 @@
 | 来&#8239;源&#8239;分&#8239;类 | 在「原生异想体」和「Mod 异想体」之间切换。选择器从当前游戏目录读取 Mod 清单，可适应不同的 Steam 库路径。 |
 | 搜&#8239;索&#8239;翻&#8239;页 | 输入名称、编号、风险等级或来源以筛选卡片。切换分类会保留搜索词。 |
 | 悬&#8239;停&#8239;预&#8239;览 | 移到右侧卡片上，左侧显示肖像、编号、名称和抽取简介。较长的简介可用滚轮阅读。 |
+| 收&#8239;容&#8239;标&#8239;识 | 设施中已有的异想体会在卡片左上角显示绿色「场上已存在」。带标记的卡片仍可点击，待生成的条目会在入场后显示标记。 |
 | 提&#8239;交&#8239;选&#8239;择 | 点击卡片提交本轮选择。点「关闭」可回到原先的三个候选。 |
 | \* 第三方异想体 | 安装并启用相应 Mod 后，可在 Mod 分类中找到它加入有效抽取池的条目。 |
 
@@ -60,9 +61,9 @@
 
 *原生页的左栏预览 1.76 兆赫，右栏每页最多显示十二张卡片，翻页时左栏显示新页第一项。*
 
-![Mod 页中的血舞鞋与妖精绅士](docs/assets/mods.png)
+![血舞鞋的卡片左上角显示绿色「场上已存在」，旁边的妖精绅士没有标记](docs/assets/mods.png)
 
-*Mod 页中的血舞鞋与妖精绅士。悬停血舞鞋会显示「我渴望……更加迷人的鲜红，不献予我吗？」。*
+*血舞鞋已在当前设施中。可以先查看左侧简介，也可以再次点选它。*
 
 <a id="install"></a>
 <a id="安装"></a>
@@ -72,7 +73,7 @@
 
 ### 1. 下载并安装选择器
 
-在已安装 BaseMod 5.0 的 Windows Steam 版游戏中退出到桌面，下载 [AbnormalityPicker-0.1.3.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.3/AbnormalityPicker-0.1.3.zip)。解压后，将 `AbnormalityPicker` 文件夹放进 `LobotomyCorp_Data/BaseMods/`。升级时覆盖原选择器文件夹，确认其中有 `AbnormalityPicker.dll`。
+在已安装 BaseMod 5.0 的 Windows Steam 版游戏中退出到桌面，下载 [AbnormalityPicker-0.1.4.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip)。解压后，将 `AbnormalityPicker` 文件夹放进 `LobotomyCorp_Data/BaseMods/`。升级时覆盖原选择器文件夹，确认其中有 `AbnormalityPicker.dll`。
 
 ### 2. 在抽取阶段打开图鉴
 
