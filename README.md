@@ -126,16 +126,28 @@ Windows 上需要 .NET SDK 和已安装 BaseMod 的游戏程序集。在仓库�
 ## 📦 历史版本
 
 <!-- release-catalog:start -->
-最新: [Abnormality Picker v0.1.4](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.4)
+最新: [Abnormality Picker v0.1.6](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.6)
 
 | 版本 | 发布日期 | 发布说明 |
 | --- | --- | --- |
+| `v0.1.6` | 2026-12-06 | [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.6) |
 | `v0.1.4` | 2026-12-05 | [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.4) |
 | `v0.1.3` | 2026-12-05 | [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.3) |
 | `v0.1.0` | 2026-12-02 | [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.0) |
 
 <details>
 <summary><strong>下载</strong></summary>
+
+### Abnormality Picker v0.1.6
+
+发布说明: [查看](https://github.com/huaaorain/AbnormalityPicker/releases/tag/v0.1.6)
+
+- [AbnormalityPicker-0.1.6.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/AbnormalityPicker-0.1.6.zip) — 20.9 KB
+- [FILE_MANIFEST.md](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/FILE_MANIFEST.md) — 864 B
+- [release-manifest.json](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/release-manifest.json) — 2.4 KB
+- [SHA256SUMS.txt](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/SHA256SUMS.txt) — 94 B
+- [源码 ZIP](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.6.zip)
+- [源码 TAR.GZ](https://github.com/huaaorain/AbnormalityPicker/archive/refs/tags/v0.1.6.tar.gz)
 
 ### Abnormality Picker v0.1.4
 
