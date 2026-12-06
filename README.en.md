@@ -4,17 +4,17 @@
 
 <h1 align="center">Abnormality Picker</h1>
 
-<p align="center"><strong>Choose an Abnormality to test from the extraction screen in Lobotomy Corporation.</strong></p>
+<p align="center"><strong>Choose an Abnormality to test in Lobotomy Corporation, either as your daily extraction or as a replacement in an occupied room.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/badge-source.svg" alt="Current version v0.1.4">
+  <img src="docs/assets/badge-source.svg" alt="Current version v0.1.6">
   <img src="docs/assets/badge-runtime.svg" alt="Windows Steam · BaseMod 5.0">
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip">Download the mod</a></strong> ·
+  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/AbnormalityPicker-0.1.6.zip">Download the mod</a></strong> ·
   <a href="#features">Features</a> ·
   <a href="#preview">Screenshots</a> ·
   <a href="#quick-start">Installation</a> ·
@@ -35,8 +35,8 @@ How can you test an entry when none of the three doors offers it? The game norma
 
 ## ✅ Verified in game
 
-- ✅ Hovering over Blood Shoes shows its code `O-04-08-EX` and the introduction supplied by the mod.
-- ✅ One click on its main card delivered ID `11240715` to the department generation queue exactly once.
+- ✅ After selecting Blood Shoes, its profile stayed on the left when the pointer moved to a neighboring card.
+- ✅ Replacing a room's occupant with Blood Shoes left the regular extraction available. Double-clicking Scorched Girl then added one entry to the waiting queue.
 
 <a id="features"></a>
 
@@ -46,9 +46,10 @@ How can you test an entry when none of the three doors offers it? The game norma
 | --- | --- |
 | Source tabs | Browse base-game and mod entries separately. The picker reads the running game's mod directory across different Steam library paths. |
 | Search and paging | Filter by name, ID, risk level or source. Switching tabs keeps the search text. |
-| Hover preview | Move over a card on the right to see its portrait, code, name and extraction text on the left. Scroll longer descriptions. |
+| Card preview | Hover to see the portrait, code, name and extraction text. Click once to pin the profile, then click another card to switch. |
 | Facility badge | A green badge marks Abnormalities already in the facility. Marked cards remain selectable. Pending entries gain the badge when they enter the facility. |
-| Selection | Click a card to submit it for the current extraction. Close the gallery to return to the original three candidates. |
+| Regular extraction | Double-click the same card to submit it. Close the gallery to return to the original three candidates. |
+| Room replacement | Select the incoming Abnormality, then use the replacement button to pick a room by department and occupant. The regular extraction remains available after confirmation. |
 | \* Third-party Abnormalities | Install and enable the corresponding mod to browse entries it adds to the extraction pool. |
 
 \* marks an optional feature. The base-game catalog requires only the game, BaseMod and this picker.
@@ -57,13 +58,17 @@ How can you test an entry when none of the three doors offers it? The game norma
 
 ## 🖼️ In-game screenshots
 
-![Base-game tab](docs/assets/native.png)
+![1.76 MHz selected in the base-game tab with its code T-06-27 on the left](docs/assets/native.png)
 
-*Base-game tab. The left panel previews 1.76 MHz. The grid shows up to twelve cards per page and previews the first entry when you change pages.*
+*1.76 MHz is the first card on this page. Its gold marker identifies the profile on the left. The replacement button is below the profile.*
 
-![Blood Shoes has a green facility badge on its card. Fairy Gentleman in the next slot has no badge.](docs/assets/mods.png)
+![Blood Shoes with green facility and gold selection badges beside Fairy Gentleman](docs/assets/mods.png)
 
-*Blood Shoes is already in this facility. Hover to preview it on the left or click to select it again.*
+*Blood Shoes has code `O-04-08-EX`. The green badge means the facility already contains Blood Shoes. The gold badge marks it as the current selection.*
+
+![Confirmation to place Blood Shoes in Scorched Girl's room in Malkhuth](docs/assets/replacement.png)
+
+*Confirm to place Blood Shoes in Scorched Girl's room. The other buttons let you choose a different room or cancel and return to the gallery with Blood Shoes still selected.*
 
 <a id="install"></a>
 <a id="安装"></a>
@@ -73,25 +78,25 @@ How can you test an entry when none of the three doors offers it? The game norma
 
 ### 1. Download and install the picker
 
-Install BaseMod 5.0 for the Windows Steam edition, exit the game and download [AbnormalityPicker-0.1.4.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip). Extract the `AbnormalityPicker` folder into `LobotomyCorp_Data/BaseMods/`. To upgrade, overwrite the existing picker folder. Check that it contains `AbnormalityPicker.dll`.
+Install BaseMod 5.0 for the Windows Steam edition and exit the game. Extract the `AbnormalityPicker` folder into `LobotomyCorp_Data/BaseMods/`. To upgrade, copy the files into your existing picker folder. Check that it contains `AbnormalityPicker.dll`. [Download AbnormalityPicker-0.1.6.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/AbnormalityPicker-0.1.6.zip)
 
 ### 2. Open the gallery during extraction
 
-Launch the game and reach extraction. Hover over any candidate door to read its introduction below. If the door misses the hover event or the original text box fails to appear, the picker displays the candidate's text. Click the top-right button labeled 「异想体库」 to open the full-screen gallery.
+Launch the game and reach extraction. Hover over any candidate door to read its introduction below. If the door misses the hover event or the original text box fails to appear, the picker displays the candidate's text. Click the gallery button at the top right.
 
 > [!IMPORTANT]
 > The gallery button appears after the extraction animation finishes and the candidates accept clicks.
 
 ### 3. Try a base-game Abnormality
 
-Open the base-game tab labeled 「原生异想体」. Search for One Sin and Hundreds of Good Deeds by the name shown in your game, or by its code `O-03-03`. Hover to see its profile, then click its card. The gallery closes when the game accepts the selection.
+Open the base-game tab and search for One Sin and Hundreds of Good Deeds by its in-game name or code `O-03-03`. Click its card once. A selection marker appears and the profile stays on the left. Double-click the same card to submit it. The gallery closes when the game accepts the extraction.
 
 <a id="pick"></a>
 <a id="找到自己的-mod-异想体"></a>
 
 ### 4. \* Test a third-party Abnormality
 
-With the Blood Shoes mod installed and enabled, select the mod tab at your next extraction and search for `11240715`. The result is the main Abnormality. Blood Shoes generates its left and right shoes during play.
+With the Blood Shoes mod installed and enabled, select the mod tab at your next extraction and search for `11240715`. Click the main Blood Shoes card, use the replacement button at the bottom left and choose an occupied room. Check the location and confirm. You can still make the day's regular extraction. The Blood Shoes mod generates its left and right shoes during play.
 
 <a id="兼容性与验证"></a>
 <a id="compatibility"></a>
@@ -112,7 +117,7 @@ On Windows, install the .NET SDK and use the assemblies from a game installation
 .\tools\package_picker.ps1
 ```
 
-The installable ZIP is written to `dist/`.
+The current source builds `dist/AbnormalityPicker-0.1.6.zip`.
 
 <a id="versions"></a>
 <a id="发布记录"></a>

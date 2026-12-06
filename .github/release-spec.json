@@ -31,19 +31,19 @@
   "version_surfaces": [
     {
       "path": "README.md",
-      "pattern": "alt=\"当前版本 v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+      "pattern": "(?:alt=\"当前版本 v|releases/download/v|AbnormalityPicker-)(?P<version>\\d+\\.\\d+\\.\\d+)(?=[\\s\\S]*<!-- release-catalog:start -->)"
     },
     {
       "path": "README.zh-TW.md",
-      "pattern": "alt=\"目前版本 v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+      "pattern": "(?:alt=\"目前版本 v|releases/download/v|AbnormalityPicker-)(?P<version>\\d+\\.\\d+\\.\\d+)(?=[\\s\\S]*<!-- release-catalog:start -->)"
     },
     {
       "path": "README.en.md",
-      "pattern": "alt=\"Current version v(?P<version>\\d+\\.\\d+\\.\\d+)\""
+      "pattern": "(?:alt=\"Current version v|releases/download/v|AbnormalityPicker-)(?P<version>\\d+\\.\\d+\\.\\d+)(?=[\\s\\S]*<!-- release-catalog:start -->)"
     },
     {
       "path": "docs/assets/badge-source.svg",
-      "pattern": ">v(?P<version>\\d+\\.\\d+\\.\\d+)</text>"
+      "pattern": "(?:>v|Abnormality Picker v)(?P<version>\\d+\\.\\d+\\.\\d+)"
     },
     {
       "path": "tools/package_picker.ps1",
@@ -103,20 +103,24 @@
   "screenshots": [
     {
       "path": "docs/assets/mods.png",
-      "description": "Mod 页实机截图，已收容的血舞鞋卡片带有绿色标记，旁边的妖精绅士没有标记"
+      "description": "Mod 页选中血舞鞋，卡片显示选中与收容标识，左侧显示它的资料"
     },
     {
       "path": "docs/assets/native.png",
-      "description": "原生异想体页实机截图，左侧预览 1.76 兆赫，右侧显示本页十二张卡片"
+      "description": "原生异想体页选中 1.76 兆赫，左侧固定其资料"
+    },
+    {
+      "path": "docs/assets/replacement.png",
+      "description": "替换确认窗口显示将要放入的异想体和目标收容室，底部可以取消或确认"
     }
   ],
   "artifacts": [
     {
-      "path": "dist/AbnormalityPicker-0.1.4.zip",
+      "path": "dist/AbnormalityPicker-0.1.6.zip",
       "role": "安装包",
       "description": "适用于 Windows Steam 版 BaseMod 5.0 的选择器安装包，包含 DLL、简体中文说明及许可证。",
       "required": true,
-      "download_name": "AbnormalityPicker-0.1.4.zip",
+      "download_name": "AbnormalityPicker-0.1.6.zip",
       "members": {
         "AbnormalityPicker/AbnormalityPicker.dll": {
           "zh-CN": "BaseMod 加载的异想体选择器。",

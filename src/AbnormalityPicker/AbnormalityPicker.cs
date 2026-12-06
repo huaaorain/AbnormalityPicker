@@ -89,7 +89,7 @@ public sealed class AbnormalityPickerWatcher : MonoBehaviour
     }
 }
 
-public sealed class AbnormalityPickerOverlay : MonoBehaviour
+public sealed partial class AbnormalityPickerOverlay : MonoBehaviour
 {
     private const int Columns = 4;
     private const int RowsPerPage = 3;
@@ -111,6 +111,8 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
     private ScrollRect detailScroll;
     private Text stockCaption;
     private RectTransform[] stockDoors;
+    private static readonly FieldInfo SlotType = typeof(CreatureSelect.CreatureSelectUnit)
+        .GetField("metaInfo", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
     private CreatureSelect.CreatureSelectUnit hoveredSlot;
     private float hoverStart;
     private InputField searchField;
@@ -119,6 +121,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
     private Button nextButton;
     private Button nativeTab;
     private Button modTab;
+    private AbnormalityCardButton selectedCard;
     private int page;
     private int nativeCount;
     private int modCount;
@@ -279,7 +282,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         detailPortrait.rectTransform.anchorMin = new Vector2(0, 0.54f);
 
         RectTransform textArea = CreateRect("DetailsText", detail);
-        Stretch(textArea, 26, 26, 0, 20);
+        Stretch(textArea, 26, 26, 0, 82);
         textArea.anchorMax = new Vector2(1, 0.54f);
         detailCode = CreateText("DetailCode", textArea, "", 21, FontStyle.Normal);
         detailCode.color = Gold;
@@ -319,6 +322,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         content.offsetMin = content.offsetMax = Vector2.zero;
         content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         detailScroll.content = content;
+        BuildReplacementButton(detail);
     }
 
     private void BuildStockCaption()
@@ -388,7 +392,10 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         }
         // Let the game's own caption finish fading in.
         if (slot == null || Time.unscaledTime - hoverStart < 0.35f) return;
-        string intro = hoveredSlot.GetText();
+        // GetText can be patched by other mods. Read the bound definition, including its package identity.
+        CreatureTypeInfo info = SlotType == null ? CreatureTypeList.instance.GetData(slot.CreatureID) :
+            (CreatureTypeInfo)SlotType.GetValue(slot);
+        string intro = info == null ? null : info.openText;
         if (string.IsNullOrEmpty(intro) || intro.Trim().Length == 0) intro = "暂无简介";
         Text stock = ui.TextBoxText;
         bool visible = stock != null && stock.isActiveAndEnabled && stock.text == intro &&
@@ -473,12 +480,15 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         }
 
         bool open = !panel.activeSelf;
+        CloseReplacementDialog();
         ClearStockHover();
         panel.SetActive(open);
         if (open)
         {
+            page = 0;
             ReloadCatalog();
         }
+        else ClearRows();
     }
 
     private void ReloadCatalog()
@@ -501,7 +511,6 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
                     nativeCount++;
                 }
             }
-            page = 0;
             UpdateCategoryTabs();
             RefreshRows();
         }
@@ -584,6 +593,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
 
     private void RefreshRows()
     {
+        var selectedType = selectedCard == null ? null : selectedCard.Entry.TypeInfo;
         ClearRows();
 
         List<AbnormalityEntry> filtered = GetFilteredEntries();
@@ -597,8 +607,8 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         int end = Math.Min(start + PageSize, filtered.Count);
         for (int index = start; index < end; index++)
         {
-            AbnormalityEntry selected = filtered[index];
-            rows.Add(CreateCard(selected, index, index - start));
+            AbnormalityEntry entry = filtered[index];
+            rows.Add(CreateCard(entry, index, index - start, entry.TypeInfo == selectedType));
         }
 
         if (filtered.Count == 0)
@@ -617,16 +627,16 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         previousButton.interactable = page > 0;
         nextButton.interactable = page + 1 < pageCount;
         SetStatus(
-            "当前分类：" + (showMods ? "Mod 异想体" : "原生异想体") +
+            "单击选中 · 双击抽取　|　" + (showMods ? "Mod 异想体" : "原生异想体") +
             "  ·  第 " + (page + 1) + " / " + pageCount + " 页  ·  匹配 " +
             filtered.Count + " / " + (showMods ? modCount : nativeCount) + " 个异想体");
     }
 
-    private GameObject CreateCard(AbnormalityEntry entry, int index, int slot)
+    private GameObject CreateCard(AbnormalityEntry entry, int index, int slot, bool restoreSelection)
     {
-        Button card = CreateButton("Entry_" + index, listRoot,
+        var card = (AbnormalityCardButton)CreateButton("Entry_" + index, listRoot,
             string.IsNullOrEmpty(entry.DisplayName) ? "#" + entry.NumericId : entry.DisplayName,
-            delegate { SelectEntry(entry); });
+            null, typeof(AbnormalityCardButton));
         RectTransform rect = card.GetComponent<RectTransform>();
         int column = slot % Columns;
         int row = slot / Columns;
@@ -671,9 +681,11 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         portrait.preserveAspect = true;
         portrait.sprite = AbnormalityPortraits.Get(entry);
         portrait.enabled = portrait.sprite != null;
-        Sprite previewSprite = portrait.sprite;
-        card.gameObject.AddComponent<AbnormalityCardPreview>().Show = delegate { Preview(entry, previewSprite); };
-        if (slot == 0) Preview(entry, previewSprite);
+        card.Entry = entry;
+        card.Portrait = portrait.sprite;
+        card.ShowPreview = delegate { if (selectedCard == null) Preview(entry, card.Portrait); };
+        card.onClick.AddListener(delegate { PinCard(card); });
+        card.Confirm = delegate { if (selectedCard == card) SelectEntry(entry); };
         Stretch(portrait.rectTransform, 9, 9, 9, 70);
         if (!portrait.enabled)
         {
@@ -693,11 +705,37 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
             caption.color = new Color32(215, 251, 228, 255);
             Stretch(caption.rectTransform, 4, 4, 0, 0);
         }
+        var marker = CreatePanel("SelectedMarker", rect).GetComponent<Image>();
+        marker.raycastTarget = false;
+        marker.color = Gold;
+        var markerRect = marker.rectTransform;
+        markerRect.anchorMin = markerRect.anchorMax = markerRect.pivot = Vector2.one;
+        markerRect.anchoredPosition = new Vector2(-8, -8);
+        markerRect.sizeDelta = new Vector2(90, 34);
+        Text selectedLabel = CreateText("SelectedText", markerRect, "已选中", 21, FontStyle.Bold);
+        selectedLabel.alignment = TextAnchor.MiddleCenter;
+        selectedLabel.color = new Color32(38, 31, 17, 255);
+        Stretch(selectedLabel.rectTransform, 2, 2, 0, 0);
+        card.Marker = marker.gameObject;
+        card.Marker.SetActive(false);
+        if (restoreSelection) PinCard(card);
+        else if (slot == 0) Preview(entry, card.Portrait);
         return card.gameObject;
+    }
+
+    private void PinCard(AbnormalityCardButton card)
+    {
+        if (selectedCard != null && selectedCard != card) selectedCard.Marker.SetActive(false);
+        selectedCard = card;
+        card.Marker.SetActive(true);
+        replacementButton.interactable = true;
+        Preview(card.Entry, card.Portrait);
     }
 
     private void ClearRows()
     {
+        selectedCard = null;
+        replacementButton.interactable = false;
         Preview(null, null);
         for (int index = rows.Count - 1; index >= 0; index--)
         {
@@ -818,13 +856,14 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
         string name,
         Transform parent,
         string label,
-        UnityEngine.Events.UnityAction onClick)
+        UnityEngine.Events.UnityAction onClick,
+        Type buttonType = null)
     {
         GameObject gameObject = new GameObject(
             name,
             typeof(RectTransform),
             typeof(Image),
-            typeof(Button));
+            buttonType ?? typeof(Button));
         gameObject.transform.SetParent(parent, false);
 
         Image image = gameObject.GetComponent<Image>();
@@ -832,7 +871,7 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
 
         Button button = gameObject.GetComponent<Button>();
         button.targetGraphic = image;
-        button.onClick.AddListener(onClick);
+        if (onClick != null) button.onClick.AddListener(onClick);
 
         Text text = CreateText("Label", gameObject.transform, label, 19, FontStyle.Normal);
         text.alignment = TextAnchor.MiddleCenter;
@@ -949,11 +988,39 @@ public sealed class AbnormalityPickerOverlay : MonoBehaviour
     }
 }
 
-public sealed class AbnormalityCardPreview : MonoBehaviour, IPointerEnterHandler, ISelectHandler
+public sealed class AbnormalityCardButton : Button
 {
-    internal Action Show;
-    public void OnPointerEnter(PointerEventData eventData) { Show(); }
-    public void OnSelect(BaseEventData eventData) { Show(); }
+    internal AbnormalityEntry Entry;
+    internal Sprite Portrait;
+    internal GameObject Marker;
+    internal Action ShowPreview;
+    internal Action Confirm;
+
+    public override void OnPointerEnter(PointerEventData eventData)
+    {
+        base.OnPointerEnter(eventData);
+        if (IsInteractable() && ShowPreview != null) ShowPreview();
+    }
+
+    public override void OnSelect(BaseEventData eventData)
+    {
+        base.OnSelect(eventData);
+        if (IsInteractable() && ShowPreview != null) ShowPreview();
+    }
+
+    public override void OnPointerClick(PointerEventData eventData)
+    {
+        if (!IsActive() || !IsInteractable() || eventData.button != PointerEventData.InputButton.Left) return;
+        if (eventData.clickCount == 2 && Marker.activeSelf) Confirm();
+        else base.OnPointerClick(eventData);
+    }
+
+    public override void OnSubmit(BaseEventData eventData)
+    {
+        if (!IsActive() || !IsInteractable()) return;
+        if (Marker.activeSelf) Confirm();
+        else base.OnSubmit(eventData);
+    }
 }
 
 internal sealed class AbnormalityEntry
@@ -1105,15 +1172,17 @@ internal static class AbnormalityCatalog
         entry.NumericId = info.id;
         entry.Risk = info.riskLevelForce;
         entry.Code = info.codeId;
-        entry.DisplayName = NameFormatting.Replace(info.name ?? string.Empty, string.Empty);
-        if (string.IsNullOrEmpty(entry.DisplayName))
-        {
-            entry.DisplayName = info.script;
-        }
+        entry.DisplayName = NameOf(info);
         string source = packageName;
         entry.IsMod = qualified || sources.TryGetValue(info.id, out source);
         entry.Source = entry.IsMod ? source : "本体";
         result.Add(entry);
+    }
+
+    internal static string NameOf(CreatureTypeInfo info)
+    {
+        string name = NameFormatting.Replace(info.name ?? string.Empty, string.Empty);
+        return string.IsNullOrEmpty(name) ? info.script : name;
     }
 
     private static Dictionary<long, string> ReadModSources(string dataPath, IEnumerable<DirectoryInfo> loadedMods)

@@ -4,17 +4,17 @@
 
 <h1 align="center">Abnormality Picker</h1>
 
-<p align="center"><strong>在《腦葉公司》的抽取畫面開啟圖鑑，挑選今天要測試的異想體。</strong></p>
+<p align="center"><strong>在《腦葉公司》的抽取畫面從圖鑑挑選要測試的異想體，也可以把它放進已有的收容室。</strong></p>
 
 <p align="center">
-  <img src="docs/assets/badge-source.svg" alt="目前版本 v0.1.4">
+  <img src="docs/assets/badge-source.svg" alt="目前版本 v0.1.6">
   <img src="docs/assets/badge-runtime.svg" alt="Windows Steam · BaseMod 5.0">
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip">下載安裝包</a></strong> ·
+  <strong><a href="https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/AbnormalityPicker-0.1.6.zip">下載安裝包</a></strong> ·
   <a href="#features">功能</a> ·
   <a href="#preview">遊戲畫面</a> ·
   <a href="#quick-start">安裝與使用</a> ·
@@ -35,8 +35,8 @@
 
 ## ✅ 遊戲內驗證
 
-- ✅ 將游標移到血舞鞋上，即可核對編號 `O-04-08-EX` 並閱讀它自帶的抽取簡介。
-- ✅ 點選一次血舞鞋本體，部門生成佇列只收到一次 `11240715`。
+- ✅ 點選血舞鞋後，將游標移到旁邊的卡片，左側仍會保留血舞鞋的資料。
+- ✅ 把血舞鞋放進指定收容室後，本輪仍可正常抽取。實測連按兩下「焦化少女」，等待佇列只新增一筆。
 
 <a id="features"></a>
 
@@ -46,9 +46,10 @@
 | --- | --- |
 | 來&#8239;源&#8239;分&#8239;類 | 切換原生與 Mod 分類。選擇器會從執行中的遊戲目錄讀取 Mod 清單，可適應不同的 Steam 收藏庫路徑。 |
 | 搜&#8239;尋&#8239;翻&#8239;頁 | 輸入名稱、編號、風險等級或來源來篩選卡片。切換分類後會保留搜尋文字。 |
-| 懸&#8239;停&#8239;預&#8239;覽 | 將游標移到右側的卡片上，左側會顯示肖像、編號、名稱和抽取簡介。較長的簡介可用滾輪閱讀。 |
+| 卡&#8239;片&#8239;預&#8239;覽 | 將游標移到卡片上可查看肖像、編號、名稱和抽取簡介。點一下會固定左側資料，再點另一張卡片即可切換。 |
 | 收&#8239;容&#8239;標&#8239;記 | 已收容的異想體會在卡片左上角顯示綠色「场上已存在」。已標記的卡片仍可點選，等待生成的條目會在入場後顯示標記。 |
-| 提&#8239;交&#8239;選&#8239;擇 | 點選卡片提交本輪選擇。點「关闭」可返回原先的三個候選。 |
+| 本&#8239;輪&#8239;抽&#8239;取 | 在同一張卡片上連按兩下，提交本輪抽取。按「关闭」可返回原先的三個候選。 |
+| 收&#8239;容&#8239;室&#8239;替&#8239;換 | 選取要放入的異想體，按「替换场上异想体」，依部門和現有住戶選擇收容室。確認後仍可繼續本輪抽取。 |
 | \* 第三方異想體 | 安裝並啟用對應的 Mod 後，可在 Mod 分類看到它加入可抽取清單的條目。 |
 
 \* 表示選用功能。測試原生異想體只需要遊戲、BaseMod 和選擇器。
@@ -57,13 +58,17 @@
 
 ## 🖼️ 遊戲畫面
 
-![原生分類左側預覽 1](docs/assets/native.png)
+![原生分類中已選取「1.76兆赫」，左側顯示編號 T-06-27](docs/assets/native.png)
 
-*原生分類左側預覽 1.76 兆赫，右側每頁最多顯示十二張卡片。翻頁時會預覽新頁的第一項。*
+*「1.76兆赫」是這一頁的第一張卡片。金色「已选中」對應左側的資料，左下角可開啟收容室替換。*
 
-![血舞鞋卡片左上角顯示綠色收容標記，旁邊的妖精紳士沒有標記](docs/assets/mods.png)
+![血舞鞋卡片同時顯示綠色「场上已存在」和金色「已选中」，旁邊是妖精紳士](docs/assets/mods.png)
 
-*血舞鞋已在目前設施中。可以先查看左側簡介，也可以再次點選它。*
+*血舞鞋的編號是 `O-04-08-EX`。綠色標記表示設施裡已有血舞鞋，金色標記表示目前操作的是這張卡片。*
+
+![替換確認視窗顯示將血舞鞋放進 Malkhuth 的焦化少女收容室](docs/assets/replacement.png)
+
+*確認後，血舞鞋將占用焦化少女的收容室。想換位置可按「重选收容室」，按「取消」會返回圖鑑並保留選取的血舞鞋。*
 
 <a id="install"></a>
 <a id="安装"></a>
@@ -73,7 +78,7 @@
 
 ### 1. 下載並安裝選擇器
 
-先確認 Windows Steam 版遊戲已安裝 BaseMod 5.0，再結束遊戲並下載 [AbnormalityPicker-0.1.4.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.4/AbnormalityPicker-0.1.4.zip)。解壓縮後，將 `AbnormalityPicker` 資料夾放進 `LobotomyCorp_Data/BaseMods/`。升級時覆蓋原選擇器資料夾，確認內含 `AbnormalityPicker.dll`。
+確認 Windows Steam 版已安裝 BaseMod 5.0，再結束遊戲。解壓縮後，將 `AbnormalityPicker` 資料夾放進 `LobotomyCorp_Data/BaseMods/`。升級時覆蓋原選擇器資料夾，確認內含 `AbnormalityPicker.dll`。[下載 AbnormalityPicker-0.1.6.zip](https://github.com/huaaorain/AbnormalityPicker/releases/download/v0.1.6/AbnormalityPicker-0.1.6.zip)
 
 ### 2. 在抽取階段開啟圖鑑
 
@@ -84,14 +89,14 @@
 
 ### 3. 用原生異想體驗證安裝
 
-切到「原生异想体」，依遊戲顯示的名稱搜尋，例如簡體中文版的「一罪与百善」。將游標移到卡片上會顯示它的資料。點選卡片後，遊戲接受該次選擇就會關閉圖鑑。
+切到「原生异想体」，依遊戲顯示的名稱搜尋，例如簡體中文版的「一罪与百善」。點一下卡片，確認出現「已选中」且左側顯示它的資料。在同一張卡片上連按兩下，遊戲接受抽取後便會關閉圖鑑。
 
 <a id="pick"></a>
 <a id="找到自己的-mod-异想体"></a>
 
 ### 4. \* 測試第三方異想體
 
-安裝並啟用血舞鞋 Mod 後，在下一輪切到「Mod 异想体」，搜尋 `11240715`。結果會顯示本體卡片。左右鞋由血舞鞋 Mod 在遊戲中生成。
+安裝並啟用血舞鞋 Mod 後，在下一輪切到「Mod 异想体」，搜尋 `11240715`。點一下血舞鞋本體，按「替换场上异想体」，再選一間已有住戶的收容室。核對位置並按「确认替换」後，仍可繼續當天的抽取。左右鞋由血舞鞋 Mod 在遊戲中生成。
 
 <a id="兼容性与验证"></a>
 <a id="compatibility"></a>
@@ -112,7 +117,7 @@ Windows 需要 .NET SDK 和已安裝 BaseMod 的遊戲組件。在專案根目�
 .\tools\package_picker.ps1
 ```
 
-建置完成的安裝包位於 `dist/`。
+目前的原始碼會產生 `dist/AbnormalityPicker-0.1.6.zip`。
 
 <a id="versions"></a>
 <a id="发布记录"></a>
